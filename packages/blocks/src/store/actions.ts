@@ -31,6 +31,7 @@ export function addBlockTypes( blockTypes: BlockType | BlockType[] ): Action {
  * It uses stored unprocessed block types and all the most recent list of registered filters.
  *
  * It addresses the issue where third party block filters get registered after third party blocks. A sample sequence:
+ *
  *   1. Filter A.
  *   2. Block B.
  *   3. Block C.
