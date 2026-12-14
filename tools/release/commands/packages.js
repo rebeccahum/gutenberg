@@ -1821,6 +1821,12 @@ async function publishPackagesToNpm(
 			{
 				cwd: gitWorkingDirectoryPath,
 				stdio: 'inherit',
+				// The version commit's hook runs `npm ls`, which rejects a
+				// lockfile written with `--legacy-peer-deps`.
+				env: {
+					...process.env,
+					GUTENBERG_VALIDATE_PACKAGE_LOCK: 'NEVER',
+				},
 			}
 		);
 	} else {
